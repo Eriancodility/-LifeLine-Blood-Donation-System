@@ -1,0 +1,15 @@
+### Register a donor
+POST http://localhost:3000/api/donors/register
+Content-Type: application/json
+
+{
+  "full_name": "John Doe",
+  "email": "john.test@example.com",
+  "phone": "0700000001",
+  "password": "SecurePass123",
+  "date_of_birth": "2000-05-15",
+  "gender": "Male",
+  "blood_group": "O+",
+  "county": "Bungoma",
+  "address": "Kimilili"
+}

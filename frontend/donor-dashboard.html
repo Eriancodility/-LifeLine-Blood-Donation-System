@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeLine | Donor Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>🩸 LifeLine</h2>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#profile">My Profile</a>
+            <a href="#requests">Blood Requests</a>
+            <a href="#history">Donation History</a>
+        </nav>
+
+        <button id="logoutBtn">Logout</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1>Donor Dashboard</h1>
+            <p>Welcome back, <span id="userName">Donor</span>!</p>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard">
+
+            <h2>My Statistics</h2>
+
+            <div class="dashboard-cards">
+
+                <div class="card">
+                    <h3>Blood Group</h3>
+                    <p id="bloodGroup">Loading...</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Donations</h3>
+                    <p id="totalDonations">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Units Donated</h3>
+                    <p id="totalUnits">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Eligibility</h3>
+                    <p id="eligibility">Loading...</p>
+                </div>
+
+                <div class="card">
+                    <h3>Last Donation</h3>
+                    <p id="lastDonation">Never</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Profile -->
+        <section id="profile" class="profile-section">
+
+            <h2>My Profile</h2>
+
+            <div id="profileMessage"></div>
+
+            <div id="profileDisplay">
+
+                <div class="profile-details">
+
+                    <p><strong>Full Name:</strong>
+                        <span id="profileName">-</span>
+                    </p>
+
+                    <p><strong>Email:</strong>
+                        <span id="profileEmail">-</span>
+                    </p>
+
+                    <p><strong>Phone:</strong>
+                        <span id="profilePhone">-</span>
+                    </p>
+
+                    <p><strong>Blood Group:</strong>
+                        <span id="profileBloodGroup">-</span>
+                    </p>
+
+                    <p><strong>County:</strong>
+                        <span id="profileCounty">-</span>
+                    </p>
+
+                    <p><strong>Address:</strong>
+                        <span id="profileAddress">-</span>
+                    </p>
+
+                </div>
+
+                <button id="editProfileBtn">Edit Profile</button>
+
+            </div>
+
+            <!-- Edit Form -->
+            <form id="editProfileForm" style="display:none;">
+
+                <label for="editName">Full Name</label>
+                <input type="text" id="editName" required>
+
+                <label for="editPhone">Phone Number</label>
+                <input type="text" id="editPhone" required>
+
+                <label for="editCounty">County</label>
+                <input type="text" id="editCounty" required>
+
+                <label for="editAddress">Address</label>
+                <input type="text" id="editAddress">
+
+                <button type="submit">Save Changes</button>
+                <button type="button" id="cancelEditBtn">Cancel</button>
+
+            </form>
+
+        </section>
+
+        <!-- Blood Requests -->
+        <section id="requests">
+
+            <h2>Blood Requests</h2>
+
+            <div id="bloodRequests">
+                <p>Blood requests will appear here.</p>
+            </div>
+
+        </section>
+
+        <!-- Donation History -->
+        <section id="history">
+
+            <h2>My Donation History</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Blood Group</th>
+                        <th>Units</th>
+                        <th>Hospital</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="donationHistoryBody">
+
+                    <tr>
+                        <td colspan="5">Loading donation history...</td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="donor-dashboard.js"></script>
+
+</body>
+</html>

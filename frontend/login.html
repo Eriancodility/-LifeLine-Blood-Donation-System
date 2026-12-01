@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | LifeLine</title>
+
+    <link rel="stylesheet" href="auth.css">
+
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-left">
+
+        <a href="index.html" class="logo">
+            🩸 LifeLine
+        </a>
+
+        <h1>Welcome Back!</h1>
+
+        <p>
+            Log in to your LifeLine account and continue
+            helping save lives.
+        </p>
+
+        <div class="auth-quote">
+            Every donor is a hero. Every donation matters.
+        </div>
+
+    </div>
+
+
+    <div class="auth-right">
+
+        <div class="form-container">
+
+            <h2>Login</h2>
+
+            <p class="subtitle">
+                Enter your account details.
+            </p>
+
+
+            <form id="loginForm">
+
+                <label>Email Address</label>
+
+                <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                >
+
+
+                <label>Password</label>
+
+                <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                >
+
+
+                <button type="submit" id="loginButton">
+                    Login
+                </button>
+
+
+                <div id="message"></div>
+
+            </form>
+
+
+            <p class="login-link">
+                Don't have an account?
+                <a href="register.html">Register</a>
+            </p>
+
+
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="login.js"></script>
+
+</body>
+</html>

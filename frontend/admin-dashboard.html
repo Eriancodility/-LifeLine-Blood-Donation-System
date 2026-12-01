@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeLine | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>🩸 LifeLine</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#hospitals">Hospitals</a>
+            <a href="#requests">Blood Requests</a>
+            <a href="#donors">Donors</a>
+            <a href="#inventory">Blood Inventory</a>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Manage LifeLine Blood Donation System</p>
+            </div>
+
+            <div class="admin-info">
+                <span>🛡️ Administrator</span>
+            </div>
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Hospitals</h3>
+                <p id="totalHospitals">0</p>
+            </div>
+
+            <div class="stat-card pending">
+                <h3>Pending Approval</h3>
+                <p id="pendingHospitals">0</p>
+            </div>
+
+            <div class="stat-card approved">
+                <h3>Verified Hospitals</h3>
+                <p id="verifiedHospitals">0</p>
+            </div>
+
+            <div class="stat-card rejected">
+                <h3>Rejected Hospitals</h3>
+                <p id="rejectedHospitals">0</p>
+            </div>
+
+        </section>
+
+        <!-- HOSPITAL MANAGEMENT -->
+        <section class="section" id="hospitals">
+
+            <div class="section-header">
+                <div>
+                    <h2>Hospital Management</h2>
+                    <p>Review and approve hospital registrations.</p>
+                </div>
+
+                <button id="refreshBtn">Refresh</button>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hospital Name</th>
+                        <th>Email</th>
+                        <th>County</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="hospitalTableBody">
+                    <tr>
+                        <td colspan="6">Loading hospitals...</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- BLOOD REQUESTS -->
+        <section class="section" id="requests">
+
+            <div class="section-header">
+                <div>
+                    <h2>Blood Request Management</h2>
+                    <p>Review, approve and manage hospital blood requests.</p>
+                </div>
+
+                <button id="refreshRequestsBtn">Refresh Requests</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Hospital</th>
+                        <th>Blood Group</th>
+                        <th>Units</th>
+                        <th>Patient</th>
+                        <th>Urgency</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="requestsTableBody">
+                    <tr>
+                        <td colspan="8">Loading requests...</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- DONOR MANAGEMENT -->
+        <section class="section" id="donors">
+
+            <div class="section-header">
+                <div>
+                    <h2>Donor Management</h2>
+                    <p>View, search and manage registered blood donors.</p>
+                </div>
+
+                <button class="btn-primary" id="refreshDonorsBtn">
+                    Refresh Donors
+                </button>
+            </div>
+
+            <!-- DONOR STATISTICS -->
+            <div class="donor-summary">
+
+                <div class="donor-stat-card">
+                    <h3>Total Donors</h3>
+                    <p id="totalDonors">0</p>
+                </div>
+
+                <div class="donor-stat-card">
+                    <h3>Eligible Donors</h3>
+                    <p id="eligibleDonors">0</p>
+                </div>
+
+                <div class="donor-stat-card">
+                    <h3>Pending Donors</h3>
+                    <p id="pendingDonors">0</p>
+                </div>
+
+            </div>
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="donor-controls">
+
+                <input
+                        type="text"
+                        id="donorSearch"
+                        placeholder="Search name, email, phone or county..."
+                >
+
+                <select id="donorBloodGroupFilter">
+                    <option value="">All Blood Groups</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+
+                <select id="donorEligibilityFilter">
+                    <option value="">All Eligibility Statuses</option>
+                    <option value="eligible">Eligible</option>
+                    <option value="pending">Pending</option>
+                    <option value="ineligible">Ineligible</option>
+                </select>
+
+            </div>
+
+            <!-- DONOR TABLE -->
+            <div class="table-container">
+
+                <table class="data-table">
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Blood Group</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>County</th>
+                        <th>Eligibility</th>
+                        <th>Last Donation</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="donorTableBody">
+
+                    <tr>
+                        <td colspan="9">Loading donors...</td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- INVENTORY -->
+        <section class="section" id="inventory">
+
+            <div class="section-header">
+                <div>
+                    <h2>Blood Inventory Management</h2>
+                    <p>Monitor blood availability across all registered hospitals.</p>
+                </div>
+
+                <button class="btn-primary" id="refreshInventoryBtn">
+                    Refresh Inventory
+                </button>
+            </div>
+
+            <!-- Inventory Summary -->
+            <div class="inventory-summary" id="inventorySummary">
+
+                <div class="inventory-card">
+                    <h3>O+</h3>
+                    <p class="inventory-units" id="stock-O-positive">0</p>
+                    <span>Units Available</span>
+                </div>
+
+                <div class="inventory-card">
+                    <h3>O-</h3>
+                    <p class="inventory-units" id="stock-O-negative">0</p>
+                    <span>Units Available</span>
+                </div>
+
+                <div class="inventory-card">
+                    <h3>A+</h3>
+                    <p class="inventory-units" id="stock-A-positive">0</p>
+                    <span>Units Available</span>
+                </div>
+
+                <div class="inventory-card">
+                    <h3>A-</h3>
+                    <p class="inventory-units" id="stock-A-negative">0</p>
+                    <span>Units Available</span>
+                </div>
+
+                <div class="inventory-card">
+                    <h3>B+</h3>
+                    <p class="inventory-units" id="stock-B-positive">0</p>
+                    <span>Units Available</span>
+                </div>
+
+                <div class="inventory-card">
+                    <h3>B-</h3>
+                    <p class="inventory-units" id="stock-B-negative">0</p>
+                    <span>Units Available</span>
+                </div>
+
+                <div class="inventory-card">
+                    <h3>AB+</h3>
+                    <p class="inventory-units" id="stock-AB-positive">0</p>
+                    <span>Units Available</span>
+                </div>
+
+                <div class="inventory-card">
+                    <h3>AB-</h3>
+                    <p class="inventory-units" id="stock-AB-negative">0</p>
+                    <span>Units Available</span>
+                </div>
+
+            </div>
+
+            <!-- Inventory Alerts -->
+            <div class="inventory-alerts" id="inventoryAlerts">
+                <h3>Low Stock Alerts</h3>
+                <div id="lowStockList">
+                    <p>Loading inventory alerts...</p>
+                </div>
+            </div>
+
+            <!-- Inventory Search -->
+            <div class="inventory-controls">
+
+                <input
+                        type="text"
+                        id="inventorySearch"
+                        placeholder="Search hospital..."
+                >
+
+                <select id="inventoryBloodGroupFilter">
+                    <option value="">All Blood Groups</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+
+            </div>
+
+            <!-- Hospital Inventory Table -->
+            <div class="table-container">
+
+                <table class="data-table">
+
+                    <thead>
+                    <tr>
+                        <th>Hospital</th>
+                        <th>Blood Group</th>
+                        <th>Units Available</th>
+                        <th>Last Updated</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="inventoryTableBody">
+                    <tr>
+                        <td colspan="5">Loading inventory...</td>
+                    </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+<!-- DONOR DETAILS MODAL -->
+<div class="modal-overlay" id="donorModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Donor Details</h2>
+
+            <button id="closeDonorModal" class="modal-close">
+                &times;
+            </button>
+        </div>
+
+        <div class="modal-body" id="donorModalBody">
+            <!-- Donor details will appear here -->
+        </div>
+
+    </div>
+
+</div>
+<!-- Manage Donor Eligibility Modal -->
+<div class="modal-overlay" id="eligibilityModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Manage Donor Eligibility</h2>
+            <button id="closeEligibilityModal" class="modal-close">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <input type="hidden" id="eligibilityDonorId">
+
+            <div class="form-group">
+                <label for="eligibilityStatus">Eligibility Status</label>
+                <select id="eligibilityStatus">
+                    <option value="eligible">Eligible</option>
+                    <option value="pending">Pending</option>
+                    <option value="ineligible">Ineligible</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="eligibilityReason">Reason / Notes</label>
+                <textarea id="eligibilityReason"
+                          rows="3"
+                          placeholder="Enter reason or notes..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="nextEligibleDate">Next Eligible Donation Date</label>
+                <input type="date" id="nextEligibleDate">
+            </div>
+
+            <button type="button" id="saveEligibilityBtn">
+                Save Changes
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="admin-dashboard.js"></script>
+
+</body>
+</html>
