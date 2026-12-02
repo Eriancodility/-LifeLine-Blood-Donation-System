@@ -9,7 +9,7 @@ const donationRoutes = require("./routes/donationRoutes");
 const donorSearchRoutes = require("./routes/donorSearchRoutes");
 const app = express();
 app.use(express.static(path.join(__dirname, "../frontend")));
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
@@ -45,5 +45,5 @@ app.get("/db-test", async (req, res) => {
 
 // Start server
 app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });
